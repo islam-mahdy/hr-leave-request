@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="view_hr_leave_request_list" model="ir.ui.view">
+        <field name="name">hr.leave.request.list</field>
+        <field name="model">hr.leave.request</field>
+        <field name="arch" type="xml">
+            <list string="Leave Requests">
+                <field name="name"/>
+                <field name="leave_type_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="manager_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'draft'"
+                       decoration-muted="state == 'refused'"
+                       decoration-info="state == 'submitted'"
+                       decoration-danger="state == 'cancelled'"
+                       decoration-success="state == 'approved'"/>
+                <field name="number_of_days"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_request_search" model="ir.ui.view">
+        <field name="name">hr.leave.request.search</field>
+        <field name="model">hr.leave.request</field>
+        <field name="arch" type="xml">
+            <search string="Leave Requests">
+                <field name="name"/>
+                <field name="leave_type_id"/>
+                <field name="employee_id"/>
+                <field name="manager_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+
+                    <filter name="submitted_leave_requests" string="Submitted Requests" domain="[('state', '=', 'submitted')]"/>
+                    <filter name="approved_leave_requests" string="Approved Requests" domain="[('state', '=', 'approved')]"/>
+                    <filter name="Refused_leave_requests" string="Refused Requests" domain="[('state', '=', 'refused')]"/>
+
+
+                        <filter string="Leave Type" name="leave_type" domain="[]" context="{'group_by':'leave_type_id'}"/>
+                        <filter string="Manager" name="manager" domain="[]" context="{'group_by':'manager_id'}"/>
+                        <filter string="Employee" name="employee" domain="[]" context="{'group_by':'employee_id'}"/>
+                        <filter string="Status" name="state" domain="[]" context="{'group_by':'state'}"/>
+
+            </search>
+        </field>
+    </record>
+
+
+    <record id="view_hr_leave_request_form" model="ir.ui.view">
+        <field name="name">hr.leave.request.form</field>
+        <field name="model">hr.leave.request</field>
+        <field name="arch" type="xml">
+            <form string="Leave Request">
+                <sheet>
+                    <header>
+                        <button name="action_submit"
+                                type="object"
+                                string="Submit"
+                                class="btn-Primary"
+                                invisible="state != 'draft'"
+                                groups="group_hr_leave_user"/>
+
+                        <button name="action_approve"
+                                type="object"
+                                string="Approve"
+                                class="btn-success"
+                                invisible="state != 'submitted'"
+                                groups="group_hr_leave_manager"/>
+
+                        <button name="action_refuse"
+                                type="object"
+                                string="Refuse"
+                                class="btn-secondary"
+                                invisible="state != 'submitted'"
+                                groups="group_hr_leave_manager"/>
+
+                        <button name="action_cancel"
+                                type="object"
+                                string="Cancel"
+                                class="btn-danger"
+                                invisible="state != 'draft'"
+                                groups="group_hr_leave_user"/>
+
+
+                        <field name="state" widget="statusbar"/>
+                    </header>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Request Leave Reference"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="About Employee">
+                            <field name="leave_type_id"/>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="manager_id"/>
+                        </group>
+                        <group string="Leave Request Info">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="number_of_days"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <group>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_leave_request" model="ir.actions.act_window">
+        <field name="name">Leave Request</field>
+        <field name="res_model">hr.leave.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem
+            id="menu_hr_employee_leave_request_management"
+            name="Leave Request"
+            parent="hr.menu_hr_root"
+            groups="group_hr_leave_user"
+            sequence="5"/>
+
+    <menuitem
+            id="menu_hr_employee_leave_request"
+            name="Leave Request"
+            action="action_hr_leave_request"
+            parent="menu_hr_employee_leave_request_management"
+            groups="group_hr_leave_user"
+            sequence="2"/>
+
+
+</odoo>

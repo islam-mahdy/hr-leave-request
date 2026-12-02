@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="view_hr_leave_request_type_list" model="ir.ui.view">
+        <field name="name">hr.leave.request.type.list</field>
+        <field name="model">hr.leave.request.type</field>
+        <field name="arch" type="xml">
+            <list string="Leave Request Type Types">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="requires_allocation"/>
+                <field name="active" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_hr_leave_request_type_search" model="ir.ui.view">
+        <field name="name">hr.leave.request.type.search</field>
+        <field name="model">hr.leave.request.type</field>
+        <field name="arch" type="xml">
+            <search string="Leave Request Types">
+                <field name="name"/>
+                <field name="code"/>
+
+                <filter name="requires_allocation" string="Requires Allocation"
+                        domain="[('requires_allocation', '=', True)]"/>
+
+                <filter name="active" string="Active"
+                        domain="[('active', '=', True)]"/>
+
+                <filter name="archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+
+
+                <filter string="Active" name="active" domain="[]" context="{'group_by':'active'}"/>
+                <filter string="Requires Allocation" name="requires_allocation" domain="[]" context="{'group_by':'requires_allocation'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_request_type_form" model="ir.ui.view">
+        <field name="name">hr.leave.request.type.form</field>
+        <field name="model">hr.leave.request.type</field>
+        <field name="arch" type="xml">
+            <form string="Leave Request Type">
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Request Leave Type"/>
+                        </h1>
+                    </div>
+
+
+                    <group>
+                        <field name="code"/>
+                        <field name="requires_allocation"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_leave_request_type" model="ir.actions.act_window">
+        <field name="name">Leave Request Type Type</field>
+        <field name="res_model">hr.leave.request.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem
+            id="menu_hr_employee_leave_request_type"
+            name="Leave Request Type"
+            action="action_hr_leave_request_type"
+            parent="menu_hr_employee_leave_request_management"
+            groups="group_hr_leave_manager"
+            sequence="4"/>
+
+
+</odoo>
